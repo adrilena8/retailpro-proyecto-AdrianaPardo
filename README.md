@@ -2,13 +2,11 @@
 
 ## Descripción del proyecto
 
-Este repositorio forma parte de un proyecto de formación en Data Analytics, cuyo objetivo final es desarrollar un Dashboard de Inteligencia de Negocios (Business Intelligence) para analizar el desempeño comercial de una empresa del sector retail de tecnología.
+Este repositorio contiene el desarrollo progresivo del proyecto integrador RetailPro, realizado en el marco del curso de Data Analytics.
 
-El proyecto contempla distintas etapas de trabajo con bases de datos, consultas SQL y herramientas de visualización, con el propósito de transformar datos en información útil para la toma de decisiones.
+El objetivo es construir un sistema de análisis de datos que permita estudiar el desempeño comercial de una empresa distribuidora de tecnología, desde la creación y estructuración de una base de datos hasta la extracción de métricas de negocio y su posterior visualización.
 
-## Objetivo
-
-Construir y preparar una base de datos relacional que permita almacenar y organizar información comercial de manera estructurada, asegurando la integridad y consistencia de los datos para su posterior análisis.
+El repositorio funciona como un registro histórico de las entregas realizadas durante el curso. Cada sección documenta los objetivos, las herramientas utilizadas y los principales resultados obtenidos en cada etapa.
 
 ## Tecnologías utilizadas
 
@@ -16,41 +14,90 @@ Construir y preparar una base de datos relacional que permita almacenar y organi
 - **SQL Server Management Studio (SSMS):** entorno utilizado para desarrollar y ejecutar los scripts SQL.
 - **GitHub:** plataforma utilizada para almacenar y documentar el proyecto.
 
-## Estructura de la base de datos
+## Pre-entrega 4 – Módulo 4: Consultas SQL de negocio
 
-Para esta etapa se implementó la base de datos `Ventas_Tech_DB`, compuesta por cuatro tablas relacionadas:
+Objetivo: Desarrollar consultas SQL orientadas a responder preguntas de negocio mediante la extracción, agrupación y análisis de información almacenada en Ventas_Tech_DB.
 
-| Tabla | Descripción |
-| `categorias` | Almacena las categorías de los productos. |
-| `clientes` | Contiene la información de los clientes. |
-| `productos` | Registra los productos, sus precios, stock y categorías. |
-| `ventas` | Almacena las operaciones de venta realizadas. |
+Archivo: m4_consultas_negocio.sql
 
-El modelo utiliza claves primarias (PK) y claves foráneas (FK) para establecer las relaciones entre las tablas y mantener la integridad referencial.
+Desarrollo realizado:
 
-## Contenido del repositorio
+Se desarrollaron cuatro consultas de negocio sobre la tabla ventas, utilizando funciones de agregación y herramientas de análisis de SQL.
 
-- `ventas_tech_db.sql`: script SQL para eliminar, crear y cargar las cuatro tablas, además de realizar consultas de validación.
+Consultas implementadas:
 
-## Ejecución del script
+Resumen ejecutivo mensual: cálculo de la facturación total, cantidad de pedidos y ticket promedio, agrupados por mes.
 
-1. Abrir SQL Server Management Studio (SSMS).
-2. Crear y seleccionar la base de datos `Ventas_Tech_DB`.
-3. Abrir el archivo `ventas_tech_db.sql`.
-4. Ejecutar el script completo.
-5. Verificar la carga de datos mediante las consultas de validación incluidas al final del archivo.
+Ranking de productos: identificación de los cinco productos con mayor facturación, incluyendo las unidades vendidas y el importe total generado por cada uno.
 
-## Validaciones
+Clientes recurrentes: identificación de los clientes que realizaron más de una compra, junto con la cantidad de pedidos y el importe total gastado.
 
-Se verificó la correcta creación y carga de las cuatro tablas mediante consultas `SELECT`, obteniendo los siguientes resultados:
+Comparación de facturación por producto: clasificación de los productos según si su facturación se encuentra por encima o por debajo del promedio general de facturación por producto.
 
-- Categorías: 4 registros.
-- Clientes: 5 registros.
-- Productos: 6 registros.
-- Ventas: 10 registros.
+Principales hallazgos:
 
-También se comprobó que el script puede ejecutarse de manera repetida sin generar errores, mediante la eliminación y recreación de las tablas.
+El producto 1 fue el principal generador de ingresos, con una facturación de $3.600, equivalente al 55,9% del total.
 
----
+El 100% de los clientes registrados en las ventas analizadas realizó más de una compra.
+
+Los productos 1 y 3 concentraron el 76,8% de la facturación total, evidenciando una distribución desigual de los ingresos entre los productos.
+
+Herramientas y conceptos aplicados:
+
+SQL Server Management Studio (SSMS), SELECT, alias, funciones de agregación (SUM, COUNT, AVG), GROUP BY, HAVING, ORDER BY, TOP, MONTH(), CASE WHEN, WITH (CTE) y subconsultas.
+
+Tecnologías y herramientas utilizadas
+
+SQL: lenguaje utilizado para la creación, gestión y consulta de bases de datos relacionales.
+
+SQL Server: sistema de gestión de bases de datos.
+
+SQL Server Management Studio (SSMS): entorno utilizado para ejecutar y validar los scripts SQL.
+
+GitHub: plataforma utilizada para el almacenamiento, organización y seguimiento de las entregas del proyecto.
+---------
+## **Pre-entrega 3 – Módulo 3: Script SQL para esquema normalizado y datos iniciales**
+
+Objetivo: Construir una base de datos relacional en SQL Server que permita almacenar y organizar la información de ventas, clientes y productos de la empresa.
+
+Archivo: ventas_tech_db.sql
+
+Desarrollo realizado:
+
+Creación de la base de datos Ventas_Tech_DB.
+
+Diseño y creación de cuatro tablas:
+
+categorias
+
+clientes
+
+productos
+
+ventas
+
+Definición de claves primarias (Primary Keys) para identificar de manera única los registros de cada tabla.
+
+Definición de claves foráneas (Foreign Keys) para establecer las relaciones entre las tablas y mantener la integridad referencial.
+
+Selección de tipos de datos adecuados para cada columna, incluyendo INT, VARCHAR, DATE y DECIMAL(10,2).
+
+Carga de datos mediante sentencias INSERT INTO.
+
+Implementación de validaciones para comprobar la correcta creación de las tablas y la carga de los registros.
+
+Validaciones realizadas:
+
+Ejecución completa del script sin errores.
+
+Comprobación de la cantidad de registros de cada tabla.
+
+Verificación de las claves primarias y foráneas.
+
+Ejecución repetida del script para comprobar que pudiera correrse nuevamente sin errores.
+
+Herramientas y conceptos aplicados:
+
+SQL Server Management Studio (SSMS), SQL, DDL, DML, CREATE DATABASE, CREATE TABLE, DROP TABLE, INSERT INTO, Primary Keys, Foreign Keys, tipos de datos e integridad referencial.
 
 **Proyecto desarrollado como parte de una formación en Data Analytics.**
